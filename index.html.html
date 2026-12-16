@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot the Phishing Trick — Safe Demo</title>
+<style>
+  :root { color-scheme: light; --ink:#17202a; --muted:#52616b; --blue:#155eef; --pale:#eef4ff; --line:#d6deea; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:32px 16px; background:#f4f7fb; color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:720px; margin:0 auto; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:clamp(22px,5vw,42px); box-shadow:0 10px 30px #1c355510; }
+  .badge { display:inline-block; background:#e8f7ee; color:#17643a; border-radius:999px; padding:5px 11px; font-size:.85rem; font-weight:700; letter-spacing:.02em; }
+  h1 { margin:.8rem 0 .5rem; line-height:1.15; font-size:clamp(1.8rem,5vw,2.5rem); }
+  p { color:var(--muted); }
+  .notice { margin:22px 0; padding:16px 18px; border-left:4px solid var(--blue); background:var(--pale); border-radius:8px; color:var(--ink); }
+  label { display:block; margin:16px 0 6px; font-weight:650; }
+  input { width:100%; padding:12px 13px; border:1px solid #aeb9c8; border-radius:8px; font:inherit; }
+  input:focus { outline:3px solid #155eef33; border-color:var(--blue); }
+  button { margin-top:20px; border:0; border-radius:8px; padding:12px 18px; background:var(--blue); color:white; font:inherit; font-weight:700; cursor:pointer; }
+  button:hover { background:#1048bd; }
+  #result { display:none; margin-top:24px; padding:18px; border:1px solid #a9d9ba; background:#effaf2; border-radius:10px; color:#164c2c; }
+  ul { color:var(--muted); padding-left:22px; }
+  footer { margin-top:18px; text-align:center; color:var(--muted); font-size:.9rem; }
+  .small { font-size:.92rem; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card" aria-labelledby="title">
+    <span class="badge">SAFE CYBERSECURITY AWARENESS DEMO</span>
+    <h1 id="title">Spot the phishing trick</h1>
+    <p>This page is a consent-based learning exercise. It is not a real login page.</p>
+
+    <div class="notice"><strong>Use made-up sample details only.</strong> Don’t enter real names, passwords, phone numbers, addresses, or other personal information.</div>
+
+    <form id="demo">
+      <label for="sample-name">Made-up name</label>
+      <input id="sample-name" name="sample-name" autocomplete="off" placeholder="Example: Alex Example">
+      <label for="sample-password">Fake password (invent one)</label>
+      <input id="sample-password" name="sample-password" type="password" autocomplete="new-password" placeholder="Do not use a real password">
+      <button type="submit">Show what to check</button>
+    </form>
+
+    <div id="result" role="status" aria-live="polite">
+      <strong>Demo complete: nothing was sent or saved.</strong>
+      <p>This page has no network or storage code. Your sample entries are cleared from the form.</p>
+    </div>
+
+    <h2>How to spot a risky page</h2>
+    <ul>
+      <li>Check the full website address before entering anything.</li>
+      <li>Be wary of unexpected urgency, prizes, account warnings, or requests for passwords and verification codes.</li>
+      <li>Reach a service through its official app or a bookmark instead of a message link.</li>
+      <li>Never reuse a password, and turn on passkeys or multifactor authentication where available.</li>
+    </ul>
+    <p class="small">Share this page only as the transparent awareness exercise it is. Ask first, and use fake details only.</p>
+  </section>
+  <footer>Local demo page · No information is collected, transmitted, or stored</footer>
+</main>
+<script>
+  document.getElementById("demo").addEventListener("submit", function (event) {
+    event.preventDefault();
+    this.reset();
+    document.getElementById("result").style.display = "block";
+  });
+</script>
+</body>
+</html>
